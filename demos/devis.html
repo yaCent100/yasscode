@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo : devis instantané · yasscode</title>
+<meta name="description" content="Démo en direct : remplis une demande et regarde le devis PDF se générer automatiquement en quelques secondes. Une automatisation yasscode pour artisans et PME.">
+<link rel="canonical" href="https://yasscode.be/demos/devis.html">
+<meta property="og:title" content="Démo : devis instantané · yasscode">
+<meta property="og:description" content="Remplis une demande et regarde le devis PDF se générer tout seul.">
+<meta name="theme-color" content="#111318">
+<link rel="stylesheet" href="../assets/site.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23fff'%3E%3C%3Ctspan fill='%234ADE80'%3Eyc%3C/tspan%3E/%3E%3C/text%3E%3C/svg%3E">
+<style>
+  .demo-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--green);border-radius:999px;padding:5px 12px;margin:0 0 22px}
+  .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:96px}
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .card h2{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}
+  .card .hint{color:var(--muted);font-size:15px;margin:0 0 24px}
+  .f{display:grid;gap:8px;margin-bottom:18px}
+  .f label,.f legend{font-weight:600;font-size:16px}
+  .f input[type=text],.f input[type=number],.f select{font:inherit;font-size:17px;color:var(--text);background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+  .f input:focus,.f select:focus{outline:none;border-color:var(--green)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  fieldset.f{border:0;padding:0;margin:0 0 18px}
+  .chk{display:flex;gap:12px;align-items:center;padding:10px 0;font-size:16px;color:var(--text)}
+  .chk input{width:22px;height:22px;accent-color:var(--green)}
+  .chk small{color:var(--muted)}
+  .go{width:100%;margin-top:8px}
+  .go[disabled]{opacity:.6;cursor:wait}
+  .note-demo{font-size:14px;color:var(--muted);margin:14px 0 0}
+  /* pipeline */
+  .pipe{font-family:var(--mono);font-size:14px;display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+  .pipe li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;color:#6d7482;transition:color .25s}
+  .pipe .ic{width:18px;height:18px;border-radius:50%;border:2px solid #4b5160}
+  .pipe li.on{color:var(--text)}
+  .pipe li.on .ic{border-color:var(--green);border-top-color:transparent;animation:spin .7s linear infinite}
+  .pipe li.done{color:var(--text)}
+  .pipe li.done .ic{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px var(--ink-2);animation:none}
+  .pipe time{color:#7d8492;font-size:13px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .chrono{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:22px;color:var(--muted)}
+  .chrono strong{font-family:var(--mono);font-size:28px;color:var(--green)}
+  .empty{color:var(--muted);text-align:center;padding:40px 10px;border:1.5px dashed var(--line);border-radius:16px}
+  /* quote preview */
+  .paper{background:#F7F8F5;color:#15181E;border-radius:14px;padding:26px;font-size:15px;box-shadow:0 20px 60px -25px rgba(0,0,0,.6)}
+  .paper .ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #15181E;padding-bottom:14px;margin-bottom:14px}
+  .paper .ph b{font-size:19px;display:block}
+  .paper .ph span{font-family:var(--mono);font-size:12px;color:#5b6170}
+  .paper table{width:100%;border-collapse:collapse;margin:12px 0}
+  .paper th{text-align:left;font-size:13px;color:#5b6170;font-weight:600;border-bottom:1px solid #cfd3cb;padding:6px 0}
+  .paper td{padding:8px 0;border-bottom:1px dashed #d9dcd4;vertical-align:top}
+  .paper td.n,.paper th.n{text-align:right;white-space:nowrap;padding-left:12px}
+  .paper .tot{display:grid;gap:4px;justify-content:end;text-align:right;margin-top:10px}
+  .paper .tot .big2{font-size:22px;font-weight:800}
+  .paper .foot{font-size:12px;color:#5b6170;margin-top:14px}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .mail{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--ink)}
+  .mail .mh{font-family:var(--mono);font-size:13px;color:var(--muted);display:grid;gap:2px;margin-bottom:10px}
+  .mail p{margin:0 0 8px;font-size:15px;color:#d6d9df}
+  .how{padding:0 0 96px}
+  .how ol{margin:0;padding-left:22px;color:var(--muted);max-width:68ch;display:grid;gap:10px}
+  .how ol strong{color:var(--text)}
+  @media (max-width:960px){.demo{grid-template-columns:1fr}}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}.card{padding:22px}}
+  @media (prefers-reduced-motion:reduce){.pipe li.on .ic{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="yasscode, accueil">&lt;<b>yc</b>/&gt;</a>
+    <nav aria-label="Navigation principale">
+      <a href="../#services">Services</a>
+      <a href="../portfolio/">Portfolio</a>
+      <a href="../astuces/">Astuces</a>
+      <a class="btn btn-go" href="../#contact">Demander un devis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Accueil</a> / Démos / Devis instantané</p>
+      <span class="demo-tag">Démo en direct</span>
+      <h1 style="max-width:16ch">Un devis prêt en 2 secondes, sans rien taper.</h1>
+      <p class="lead">Mets-toi à la place d'un client de « Rénovation Démo », une entreprise fictive. Remplis la demande et regarde l'automatisation préparer le devis PDF et l'e-mail de réponse.</p>
+    </div>
+  </section>
+
+  <div class="wrap demo">
+    <form class="card" id="form" novalidate>
+      <h2>La demande du client</h2>
+      <p class="hint">Ce que ton client remplirait sur ton site.</p>
+
+      <div class="f">
+        <label for="nom">Nom du client</label>
+        <input id="nom" type="text" value="Sophie Martin" autocomplete="off" required>
+      </div>
+
+      <div class="row2">
+        <div class="f">
+          <label for="travaux">Type de travaux</label>
+          <select id="travaux">
+            <option value="peinture">Peinture</option>
+            <option value="carrelage" selected>Carrelage</option>
+            <option value="parquet">Parquet</option>
+            <option value="isolation">Isolation</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="surface">Surface (m²)</label>
+          <input id="surface" type="number" min="1" max="500" step="1" value="24" inputmode="numeric" required>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="commune">Commune</label>
+        <select id="commune">
+          <option>Anderlecht</option><option>Bruxelles-Ville</option><option>Etterbeek</option><option>Ixelles</option>
+          <option>Jette</option><option>Molenbeek-Saint-Jean</option><option>Saint-Gilles</option><option selected>Schaerbeek</option>
+          <option>Uccle</option><option>Woluwe-Saint-Lambert</option>
+        </select>
+      </div>
+
+      <fieldset class="f">
+        <legend>Options</legend>
+        <label class="chk"><input id="dechets" type="checkbox" checked> Évacuation des déchets <small>(forfait)</small></label>
+        <label class="chk"><input id="urgent" type="checkbox"> Intervention urgente <small>(+15 %)</small></label>
+      </fieldset>
+
+      <button class="btn btn-go go" id="go" type="submit">Envoyer la demande</button>
+      <p class="note-demo">Démo : tout se passe dans ton navigateur. Aucune donnée n'est envoyée ni enregistrée. Les tarifs sont fictifs.</p>
+    </form>
+
+    <section class="card" aria-live="polite" aria-labelledby="out-title">
+      <h2 id="out-title">Ce que l'automatisation fait</h2>
+      <p class="hint">Pendant ce temps, toi, tu continues ton chantier.</p>
+      <ol class="pipe" id="pipe">
+        <li data-k="0"><span class="ic"></span><span>Demande reçue</span><time></time></li>
+        <li data-k="1"><span class="ic"></span><span>Client ajouté au fichier clients</span><time></time></li>
+        <li data-k="2"><span class="ic"></span><span>Prix calculé à partir de tes tarifs</span><time></time></li>
+        <li data-k="3"><span class="ic"></span><span>Devis PDF généré</span><time></time></li>
+        <li data-k="4"><span class="ic"></span><span>E-mail de réponse préparé</span><time></time></li>
+      </ol>
+      <div class="chrono"><span>Temps total</span><strong id="chrono">0,0 s</strong></div>
+      <div id="result"><p class="empty">Envoie la demande pour voir le devis apparaître ici.</p></div>
+    </section>
+  </div>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Comment ça marche, en vrai&nbsp;?</h2>
+      <ol>
+        <li><strong>Le formulaire</strong> est sur ton site, adapté à ton métier.</li>
+        <li><strong>Tes tarifs</strong> sont enregistrés une seule fois, par m², au forfait ou à l'heure.</li>
+        <li><strong>Le devis</strong> est généré avec ton logo, tes conditions et ta TVA.</li>
+        <li><strong>Toi, tu valides</strong> d'un clic avant l'envoi, ou tu laisses partir automatiquement les demandes simples.</li>
+        <li><strong>La relance</strong> part toute seule si le client ne répond pas.</li>
+      </ol>
+      <div class="actions" style="margin-top:32px">
+        <a class="btn btn-go" href="../#contact">Je veux ça pour mon entreprise</a>
+        <a class="btn btn-line" href="../astuces/automatiser-devis-rendez-vous-reponses.html">Lire l'astuce</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>yasscode, développeur indépendant à Bruxelles</span>
+    <nav aria-label="Liens du pied de page">
+      <a href="../portfolio/">Portfolio</a>
+      <a href="../astuces/">Astuces</a>
+      <a href="https://github.com/yaCent100">GitHub</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/vendor/jspdf.umd.min.js"></script>
+<script src="../assets/demo-devis.js"></script>
+</body>
+</html>
