@@ -281,3 +281,4 @@ footer a:hover{color:var(--text)}
   .prose{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.step,.doc,.result{transition:none}}
+.post[hidden]{display:none}
