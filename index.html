@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      yasscode · Développeur indépendant à Bruxelles · Sites web et
+      automatisation pour PME
+    </title>
+    <meta
+      name="description"
+      content="Développeur indépendant à Bruxelles. Je crée des sites web rapides et j&#x27;automatise les tâches répétitives des PME, commerçants et indépendants : devis, rendez-vous, réponses clients."
+    />
+    <link rel="canonical" href="https://yasscode.be/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yasscode.be/" />
+    <meta
+      property="og:title"
+      content="yasscode · Développeur indépendant à Bruxelles · Sites web et automatisation pour PME"
+    />
+    <meta
+      property="og:description"
+      content="Développeur indépendant à Bruxelles. Je crée des sites web rapides et j&#x27;automatise les tâches répétitives des PME, commerçants et indépendants : devis, rendez-vous, réponses clients."
+    />
+    <meta name="theme-color" content="#111318" />
+    <link
+      rel="preload"
+      href="assets/fonts/bricolage.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23fff'%3E%3C%3Ctspan fill='%234ADE80'%3Eyc%3C/tspan%3E/%3E%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="top" id="top">
+      <div class="wrap">
+        <a class="logo" href="index.html" aria-label="yasscode, accueil"
+          >&lt;<b>yc</b>/&gt;</a
+        >
+        <nav aria-label="Navigation principale">
+          <a href="index.html#services">Services</a>
+          <a href="portfolio/index.html">Portfolio</a>
+          <a href="astuces/index.html">Astuces</a>
+          <a class="btn btn-go" href="index.html#contact">Demander un devis</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="where">
+              <span class="dot" aria-hidden="true"></span>yasscode, développeur
+              indépendant à Bruxelles
+            </p>
+            <h1>Tes tâches répétitives, je les fais tourner toutes seules.</h1>
+            <p class="lead">
+              Sites web rapides et automatisations pour PME, commerçants et
+              indépendants. Tu gagnes du temps, tes clients reçoivent une
+              réponse plus vite.
+            </p>
+            <div class="actions">
+              <a class="btn btn-go" href="#contact"
+                >Demander un devis gratuit</a
+              >
+              <a class="btn btn-line" href="#calcul"
+                >Calculer mon temps gagné</a
+              >
+            </div>
+          </div>
+          <div
+            class="run"
+            role="group"
+            aria-label="Exemple d'automatisation : une demande de devis traitée automatiquement"
+          >
+            <div class="run-bar">
+              <span class="lights" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span class="name">exemple : demande de devis</span>
+              <button class="replay" type="button" id="replay">Rejouer</button>
+            </div>
+            <div class="run-body" id="run">
+              <div class="step">
+                <time>09:14:02</time><span class="ic"></span>
+                <p>
+                  Nouvelle demande reçue<small
+                    >Via le formulaire de ton site</small
+                  >
+                </p>
+              </div>
+              <div class="step">
+                <time>09:14:03</time><span class="ic"></span>
+                <p>
+                  Client ajouté au fichier clients<small
+                    >Nom, téléphone, adresse du chantier</small
+                  >
+                </p>
+              </div>
+              <div class="step">
+                <time>09:14:05</time><span class="ic"></span>
+                <p>
+                  Devis généré à partir de tes tarifs<small
+                    >PDF prêt à envoyer</small
+                  >
+                </p>
+              </div>
+              <div class="doc" aria-hidden="true">
+                <div class="h">Devis <span>D-2027-014</span></div>
+                <div class="row">
+                  <span>Salle de bain</span><span>selon tes tarifs</span>
+                </div>
+                <div class="row">
+                  <span>Validité</span><span>30 jours</span>
+                </div>
+              </div>
+              <div class="step">
+                <time>09:14:06</time><span class="ic"></span>
+                <p>
+                  Envoyé au client par e-mail<small
+                    >Avec un lien pour accepter en 1 clic</small
+                  >
+                </p>
+              </div>
+              <div class="step">
+                <time>09:14:06</time><span class="ic"></span>
+                <p>
+                  Relance programmée dans 3 jours<small
+                    >Seulement s'il ne répond pas</small
+                  >
+                </p>
+              </div>
+              <div class="result">
+                <span>Temps passé par toi</span><strong>0 minute</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="services">
+        <div class="wrap">
+          <h2>Trois façons de te faire gagner du temps</h2>
+          <p class="intro">
+            Chaque projet commence par un appel gratuit de 15 minutes. Tu reçois
+            ensuite un devis à prix fixe, sans surprise.
+          </p>
+          <details class="svc" open>
+            <summary>
+              <h3>
+                Automatisation<span class="for"
+                  >Pour ceux qui refont les mêmes tâches chaque semaine</span
+                >
+              </h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <p>
+                Devis, prises de rendez-vous, relances, factures, réponses aux
+                questions fréquentes : je relie tes outils pour que ces tâches
+                se fassent toutes seules. L'IA intervient quand elle est utile,
+                et tu gardes toujours le dernier mot.
+              </p>
+              <ul class="checks">
+                <li>Sur les outils que tu utilises déjà</li>
+                <li>Mise en place et formation incluses</li>
+                <li>Tu valides avant tout envoi important</li>
+              </ul>
+            </div>
+          </details>
+          <details class="svc">
+            <summary>
+              <h3>
+                Site vitrine<span class="for"
+                  >Pour être trouvé sur Google et rassurer tes clients</span
+                >
+              </h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <p>
+                3 à 5 pages qui présentent ton activité clairement, se chargent
+                vite sur téléphone et donnent envie de te contacter. Conçu sur
+                mesure, pas à partir d'un modèle vu mille fois.
+              </p>
+              <ul class="checks">
+                <li>Adapté au mobile et rapide</li>
+                <li>Formulaire de contact ou de devis</li>
+                <li>Bonne base pour Google et Google Maps</li>
+              </ul>
+            </div>
+          </details>
+          <details class="svc">
+            <summary>
+              <h3>
+                Site une page<span class="for"
+                  >Pour démarrer vite quand tu n'as encore rien en ligne</span
+                >
+              </h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <p>
+                Une seule page claire avec l'essentiel : ce que tu fais, où tu
+                travailles et comment te joindre. Idéal pour un indépendant, un
+                artisan ou un commerce de quartier.
+              </p>
+              <ul class="checks">
+                <li>Boutons d'appel, e-mail ou WhatsApp</li>
+                <li>Ton propre nom de domaine</li>
+                <li>Évolutif vers un site vitrine plus tard</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="calc" id="calcul">
+        <div class="wrap">
+          <div>
+            <h2>Combien d'heures tu pourrais récupérer ?</h2>
+            <p class="intro">
+              Déplace les curseurs selon ta situation. Le calcul se fait dans
+              ton navigateur : rien n'est envoyé.
+            </p>
+            <div class="field">
+              <label for="h"
+                >Heures perdues par semaine et par personne<output
+                  id="ho"
+                  for="h"
+                  >4 h</output
+                ></label
+              ><input id="h" type="range" min="1" max="20" value="4" />
+            </div>
+            <div class="field">
+              <label for="p"
+                >Personnes concernées<output id="po" for="p">2</output></label
+              ><input id="p" type="range" min="1" max="15" value="2" />
+            </div>
+            <p class="note">
+              Estimation sur 46 semaines de travail par an et des journées de 8
+              heures.
+            </p>
+          </div>
+          <div class="big" aria-live="polite">
+            <div class="n" id="hours">368</div>
+            <div class="u">
+              heures par an, soit <span id="days">46</span> jours de travail
+            </div>
+            <p>
+              C'est le temps que ces tâches te coûtent aujourd'hui. On regarde
+              ensemble quelle part on peut automatiser.
+            </p>
+            <a class="btn btn-go" href="#contact"
+              >Voir ce qu'on peut automatiser</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="head-row">
+            <h2>Des projets réels, du code solide</h2>
+            <a class="more" href="portfolio/index.html">Voir le portfolio</a>
+          </div>
+          <div class="projects">
+            <a class="proj" href="portfolio/driveshare.html">
+              <div class="cover">
+                <img
+                  src="assets/img/projets/driveshare-accueil.webp"
+                  alt="Capture d'écran de DriveShare"
+                  loading="lazy"
+                />
+              </div>
+              <div class="txt">
+                <h3>DriveShare</h3>
+                <p>
+                  Location de voitures entre particuliers à Bruxelles, avec
+                  géolocalisation et espace d'administration complet.
+                </p>
+                <ul class="stack">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>Thymeleaf</li>
+                  <li>MySQL</li>
+                </ul>
+              </div> </a
+            ><a class="proj" href="portfolio/showupnow.html">
+              <div class="cover">
+                <img
+                  src="assets/img/projets/showupnow-accueil.webp"
+                  alt="Capture d'écran de ShowUpNow"
+                  loading="lazy"
+                />
+              </div>
+              <div class="txt">
+                <h3>ShowUpNow</h3>
+                <p>
+                  Réservation de places de spectacle en ligne : programmation,
+                  représentations, paiement sécurisé.
+                </p>
+                <ul class="stack">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>Spring Security</li>
+                  <li>Thymeleaf</li>
+                </ul>
+              </div> </a
+            ><a class="proj" href="portfolio/le-grand-bazar.html">
+              <div class="cover">
+                <img
+                  src="assets/img/projets/grandbazar-accueil.webp"
+                  alt="Capture d'écran de Le Grand Bazar"
+                  loading="lazy"
+                />
+              </div>
+              <div class="txt">
+                <h3>Le Grand Bazar</h3>
+                <p>
+                  Boutique en ligne full stack : catalogue, panier, commandes,
+                  factures et espace d'administration.
+                </p>
+                <ul class="stack">
+                  <li>PHP</li>
+                  <li>Symfony</li>
+                  <li>Twig</li>
+                  <li>MySQL</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="head-row">
+            <h2>Astuces pour automatiser ton activité</h2>
+            <a class="more" href="astuces/index.html">Toutes les astuces</a>
+          </div>
+          <div class="posts">
+            <a
+              class="post"
+              href="astuces/automatiser-devis-rendez-vous-reponses.html"
+              data-cat="Automatisation"
+            >
+              <img
+                src="assets/video/short-3-taches.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <span class="cat">Automatisation</span>
+                <h3>3 tâches que ta PME peut automatiser dès demain</h3>
+                <p>
+                  Devis, rendez-vous, réponses aux clients : trois tâches
+                  répétitives que tu peux automatiser sans être un expert, et
+                  par où commencer.
+                </p>
+                <div class="meta">5 min de lecture</div>
+              </div> </a
+            ><a
+              class="post"
+              href="astuces/pourquoi-ton-site-fait-fuir-tes-clients.html"
+              data-cat="Site web"
+            >
+              <img
+                src="assets/video/short-site-lent.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <span class="cat">Site web</span>
+                <h3>
+                  Pourquoi ton site fait fuir tes clients (et comment le
+                  réparer)
+                </h3>
+                <p>
+                  Site lent, pas adapté au mobile, aucun bouton clair : les
+                  trois raisons les plus fréquentes qui font partir les
+                  visiteurs, et des solutions simples.
+                </p>
+                <div class="meta">5 min de lecture</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="methode">
+        <div class="wrap">
+          <h2>Comment on travaille ensemble</h2>
+          <ol class="track">
+            <li>
+              <span class="when">Jour 1</span>
+              <h3>Appel gratuit</h3>
+              <p>
+                15 minutes pour comprendre ton activité et ce qui te fait perdre
+                du temps.
+              </p>
+            </li>
+            <li>
+              <span class="when">Sous 48 h</span>
+              <h3>Devis à prix fixe</h3>
+              <p>
+                Une proposition claire, avec le prix et le délai. Tu décides
+                sans pression.
+              </p>
+            </li>
+            <li>
+              <span class="when">Réalisation</span>
+              <h3>Tu vois l'avancement</h3>
+              <p>
+                Je développe et je te montre chaque étape. Tu donnes ton avis au
+                fur et à mesure.
+              </p>
+            </li>
+            <li>
+              <span class="when">Mise en ligne</span>
+              <h3>Formation et suivi</h3>
+              <p>
+                Je mets tout en place, je t'explique comment l'utiliser et je
+                reste joignable.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block faq" id="faq">
+        <div class="wrap">
+          <h2>Questions fréquentes</h2>
+          <div>
+            <details class="q">
+              <summary>
+                Je n'y connais rien en technique, c'est un problème ?
+              </summary>
+              <p>
+                Pas du tout. J'explique tout simplement, sans jargon, et je te
+                forme à utiliser ce que je mets en place.
+              </p>
+            </details>
+            <details class="q">
+              <summary>Combien ça coûte ?</summary>
+              <p>
+                Chaque entreprise est différente, donc je fais un devis gratuit
+                à prix fixe après un appel de 15 minutes. Tu connais le prix
+                exact avant de t'engager.
+              </p>
+            </details>
+            <details class="q">
+              <summary>Combien de temps faut-il ?</summary>
+              <p>
+                Ça dépend du projet. Le délai exact est écrit dans le devis,
+                avant de commencer.
+              </p>
+            </details>
+            <details class="q">
+              <summary>Tu travailles uniquement à Bruxelles ?</summary>
+              <p>
+                Je suis basé à Bruxelles et je peux me déplacer dans la région.
+                Je travaille aussi à distance partout en Belgique.
+              </p>
+            </details>
+            <details class="q">
+              <summary>Et après la mise en ligne ?</summary>
+              <p>
+                Je reste disponible pour les modifications et la maintenance,
+                avec une formule mensuelle si tu le souhaites.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <h2>Dis-moi ce qui te fait perdre du temps.</h2>
+          <a
+            class="mailbig"
+            href="mailto:yasscode87@gmail.com?subject=Demande%20de%20devis%20yasscode"
+            >yasscode87@gmail.com</a
+          >
+          <ul class="facts">
+            <li>Réponse sous 24 h</li>
+            <li>Appel gratuit de 15 minutes</li>
+            <li>Devis à prix fixe</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>yasscode, développeur indépendant à Bruxelles</span>
+        <nav aria-label="Liens du pied de page">
+          <a href="portfolio/index.html">Portfolio</a>
+          <a href="astuces/index.html">Astuces</a>
+          <a href="https://github.com/yaCent100">GitHub</a>
+          <a href="https://www.linkedin.com/in/yassiniallalen">LinkedIn</a>
+          <a
+            href="mailto:yasscode87@gmail.com?subject=Demande%20de%20devis%20yasscode"
+            >E-mail</a
+          >
+        </nav>
+        <span>N° d'entreprise : [BE 0XXX.XXX.XXX]</span>
+      </div>
+    </footer>
+    <script src="assets/site.js"></script>
+  </body>
+</html>
