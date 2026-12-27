@@ -45,11 +45,18 @@
   var filters=document.querySelector('.filters');
   if(filters){
     var posts=[].slice.call(document.querySelectorAll('.posts .post'));
+    var feature=function(){
+      var first=null;
+      posts.forEach(function(el){el.classList.remove('featured');if(!first&&!el.hidden)first=el});
+      if(first)first.classList.add('featured');
+    };
+    feature();
     filters.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       [].forEach.call(filters.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
       var c=b.getAttribute('data-cat');
       posts.forEach(function(el){el.hidden=!(c==='all'||el.getAttribute('data-cat')===c)});
+      feature();
     });
   }
 })();
